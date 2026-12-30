@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #00d4ff;
+  --accent-rgb: 0 212 255;
+}
+
+@layer base {
+  html {
+    background: #050505;
+  }
+
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-obsidian font-sans text-text antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #00d4ff;
+    color: #050505;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1240px] px-6 md:px-10;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[10px] uppercase tracking-meta text-muted;
+  }
+
+  .display-heading {
+    @apply font-display font-normal tracking-[-0.025em];
+  }
+
+  .hairline-fade {
+    @apply h-px bg-gradient-to-r from-transparent via-white/[0.14] to-transparent;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/70 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian;
+  }
+
+  .architectural-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, black 20%, transparent 80%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, black 20%, transparent 80%);
+    contain: strict;
+  }
+
+  .film-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    mix-blend-mode: overlay;
+    contain: strict;
+    transform: translateZ(0);
+  }
+
+  .contour-line {
+    will-change: transform;
+    animation: contour-drift 24s ease-in-out infinite alternate;
+  }
+
+  .hero-fade-up {
+    animation: hero-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both;
+  }
+
+  .hero-line-reveal {
+    animation: hero-line-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 160ms) both;
+  }
+}
+
+@keyframes contour-drift {
+  from {
+    transform: translate3d(-1%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1%, 1%, 0) scale(1.02);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-line-reveal {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.lenis) {
+    scroll-behavior: auto;
+  }
+
+  .hero-fade-up,
+  .hero-line-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
