@@ -1,6 +1,12 @@
-import { Github, Linkedin } from 'lucide-react';
+import { Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import BrandMark from '@/components/ui/BrandMark';
 import { navLinks, site } from '@/config/site';
+import { buildWhatsAppUrl } from '@/utils/url';
+
+const WHATSAPP_HREF = buildWhatsAppUrl(
+  site.whatsappNumber,
+  'Hi Avenor, I would like to discuss a project.',
+);
 
 export default function Footer() {
   return (
@@ -25,6 +31,22 @@ export default function Footer() {
         </nav>
 
         <div className="flex items-center gap-5">
+          <a
+            href={WHATSAPP_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            className="focus-ring rounded-sm text-body transition-colors duration-500 ease-quiet hover:text-[#25D366]"
+          >
+            <MessageCircle size={17} strokeWidth={1.5} />
+          </a>
+          <a
+            href={`mailto:${site.email}`}
+            aria-label="Email"
+            className="focus-ring rounded-sm text-body transition-colors duration-500 ease-quiet hover:text-text"
+          >
+            <Mail size={17} strokeWidth={1.5} />
+          </a>
           <a
             href={site.social.github}
             target="_blank"

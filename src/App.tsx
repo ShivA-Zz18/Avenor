@@ -6,12 +6,13 @@ import GrainOverlay from '@/components/layout/GrainOverlay';
 import Navbar from '@/components/layout/Navbar';
 import ScrollProgress from '@/components/layout/ScrollProgress';
 import ScrollToTop from '@/components/layout/ScrollToTop';
+import WhatsAppButton from '@/components/layout/WhatsAppButton';
 import About from '@/components/sections/About';
 import Capabilities from '@/components/sections/Capabilities';
 import Contact from '@/components/sections/Contact';
 import Hero from '@/components/sections/Hero';
 import Process from '@/components/sections/Process';
-import ArchiveGrid from '@/components/sections/work/ArchiveGrid';
+import MoreInTheMakingCarousel from '@/components/sections/work/MoreInTheMakingCarousel';
 import WorkCurtains from '@/components/sections/work/WorkCurtains';
 import { archiveProjects } from '@/data/projects';
 import { useLenis } from '@/hooks/useLenis';
@@ -38,7 +39,7 @@ export default function App() {
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
         <LazyMotion features={loadMotionFeatures} strict>
-          <div className="min-h-screen bg-obsidian text-text">
+          <div className="min-h-[100svh] bg-obsidian text-text">
             <GrainOverlay />
             <ScrollProgress />
             <Navbar />
@@ -46,7 +47,7 @@ export default function App() {
               <Hero />
               <WorkCurtains onOpen={setActiveProject} onPreloadDrawer={preloadDrawer}>
                 <div className="relative z-[70] overflow-x-clip border-t border-white/[0.08] bg-obsidian">
-                  <ArchiveGrid
+                  <MoreInTheMakingCarousel
                     projects={archiveProjects}
                     onOpen={setActiveProject}
                     onPreloadDrawer={preloadDrawer}
@@ -60,6 +61,7 @@ export default function App() {
               </WorkCurtains>
             </main>
             <ScrollToTop />
+            <WhatsAppButton />
 
             <Suspense fallback={null}>
               <AnimatePresence>

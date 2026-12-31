@@ -18,12 +18,12 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="sticky top-0 z-10 flex h-screen w-full items-center justify-center overflow-hidden bg-obsidian"
+      className="sticky top-0 z-10 flex h-[100svh] min-h-[100svh] w-full items-center justify-center overflow-hidden bg-obsidian"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_45%_at_50%_0%,rgba(0,212,255,0.12),transparent_70%)]" />
 
       <svg
-        className="contour-line pointer-events-none absolute inset-0 h-full w-full opacity-[0.18]"
+        className="contour-line pointer-events-none absolute inset-0 h-full w-full opacity-[0.12] md:opacity-[0.18]"
         viewBox="0 0 1440 800"
         preserveAspectRatio="xMidYMid slice"
         fill="none"

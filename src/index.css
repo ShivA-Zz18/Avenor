@@ -10,6 +10,7 @@
 @layer base {
   html {
     background: #050505;
+    overflow-x: clip;
   }
 
   html:not(.lenis) {
@@ -31,6 +32,7 @@
 
   body {
     @apply bg-obsidian font-sans text-text antialiased;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
   }
 
@@ -117,6 +119,13 @@
   }
   to {
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .contour-line {
+    animation: none;
+    will-change: auto;
   }
 }
 

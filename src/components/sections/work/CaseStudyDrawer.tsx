@@ -88,7 +88,7 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.4, ease: EASE }}
-        className="fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm"
+        className="fixed inset-0 z-[110] bg-black/80 md:bg-black/75 md:backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -104,7 +104,7 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
         transition={{ duration: 0.55, ease: EASE }}
         className="fixed inset-y-0 right-0 z-[120] w-full max-w-xl overflow-y-auto border-l border-white/[0.08] bg-elevated shadow-2xl"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/[0.08] bg-elevated/90 px-6 py-5 backdrop-blur-2xl md:px-10">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/[0.08] bg-elevated px-6 py-5 md:bg-elevated/90 md:px-10 md:backdrop-blur-xl">
           <span className="eyebrow">Case study / {project.year}</span>
           <button
             ref={closeRef}

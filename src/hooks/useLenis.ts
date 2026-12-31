@@ -8,6 +8,10 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+function isTouchOrMobile(): boolean {
+  return window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+}
+
 export function pauseSmoothScroll(): void {
   activeLocks += 1;
   if (activeLocks === 1) {
@@ -36,11 +40,12 @@ export function scrollToTop(): void {
 
 export function useLenis(): void {
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || isTouchOrMobile()) return;
 
     const lenis = new Lenis({
       lerp: 0.08,
       smoothWheel: true,
+      syncTouch: false,
     });
 
     activeLenis = lenis;

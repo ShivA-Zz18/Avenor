@@ -24,7 +24,7 @@ export default function ScrollToTop() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.3, ease: EASE }}
-          className="focus-ring fixed bottom-6 right-6 z-[90] flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-obsidian/80 text-white backdrop-blur-md transition-colors duration-200 hover:border-signal hover:text-signal"
+          className="focus-ring fixed bottom-[84px] right-6 z-[90] flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-obsidian/90 text-white transition-colors duration-200 hover:border-signal hover:text-signal md:bg-obsidian/80 md:backdrop-blur-md"
         >
           <ChevronUp size={18} strokeWidth={1.75} aria-hidden="true" />
         </m.button>

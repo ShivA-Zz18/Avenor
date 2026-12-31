@@ -49,7 +49,7 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-[90] border-b transition-colors duration-300 ${
         scrolled
-          ? 'border-white/[0.12] bg-[#050505]/80 backdrop-blur-xl'
+          ? 'border-white/[0.12] bg-[#050505]/95 md:bg-[#050505]/80 md:backdrop-blur-xl'
           : 'border-transparent bg-transparent'
       }`}
     >
@@ -112,7 +112,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="fixed inset-0 top-20 z-[89] bg-[#050505]/95 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 top-20 z-[89] bg-[#050505]/[0.98] lg:hidden"
           >
             <m.ul
               initial="hidden"

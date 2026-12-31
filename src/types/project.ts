@@ -1,5 +1,3 @@
-import type { MotionValue } from 'framer-motion';
-
 export type ProjectCategory = 'Web Platforms' | 'AI & Products' | 'Commercial';
 
 export interface ProjectGalleryItem {
@@ -31,10 +29,4 @@ export interface PreviewMeta {
   panel: string;
   accent: string;
   label: string;
-}
-
-export interface ParallaxStyle {
-  y?: MotionValue<number>;
-  scale?: MotionValue<number>;
-  opacity?: MotionValue<number>;
 }

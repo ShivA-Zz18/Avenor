@@ -2,6 +2,7 @@ import { type RefObject } from 'react';
 import { m, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import ShowcaseMockup from '@/components/sections/work/ShowcaseMockup';
+import { useIsMobile } from '@/hooks/useIsMobile';
 import type { Project } from '@/types/project';
 import { getSafeExternalUrl } from '@/utils/url';
 
@@ -20,6 +21,7 @@ export default function ProjectCurtain({
   onOpen,
   onPreloadDrawer,
 }: ProjectCurtainProps) {
+  const isMobile = useIsMobile();
   const { scrollYProgress } = useScroll({
     target: coverRef,
     offset: ['start end', 'start start'],
@@ -38,13 +40,13 @@ export default function ProjectCurtain({
   return (
     <section
       style={{ zIndex: 20 + index * 10 }}
-      className={`sticky top-0 flex min-h-screen w-full items-center overflow-x-clip border-t border-white/[0.08] py-24 ${
+      className={`sticky top-0 flex min-h-[100svh] w-full items-center overflow-x-clip border-t border-white/[0.08] py-20 md:py-24 ${
         isOddCard ? 'bg-graphite' : 'bg-obsidian'
       }`}
     >
       <m.div
-        style={{ scale, opacity }}
-        className="mx-auto grid w-full max-w-7xl origin-top grid-cols-1 items-center gap-12 px-6 will-change-transform md:px-12 lg:grid-cols-12"
+        style={isMobile ? undefined : { scale, opacity }}
+        className="mx-auto grid w-full max-w-7xl origin-top grid-cols-1 items-center gap-10 px-6 md:gap-12 md:px-12 md:will-change-transform lg:grid-cols-12"
       >
         <div
           className={
@@ -116,10 +118,10 @@ export default function ProjectCurtain({
             <ShowcaseMockup
               project={project}
               variant={isOddCard ? 'collage' : 'phones'}
-              primaryY={primaryY}
-              secondaryY={secondaryY}
-              tertiaryY={tertiaryY}
-              glowOpacity={glowOpacity}
+              primaryY={isMobile ? undefined : primaryY}
+              secondaryY={isMobile ? undefined : secondaryY}
+              tertiaryY={isMobile ? undefined : tertiaryY}
+              glowOpacity={isMobile ? undefined : glowOpacity}
             />
           </button>
         </div>

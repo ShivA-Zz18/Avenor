@@ -1,85 +1,49 @@
-import { useRef, useState, type FormEvent } from 'react';
 import { m } from 'framer-motion';
-import { ArrowUpRight, Check, Loader2, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, Loader2, Mail, MessageCircle, Phone } from 'lucide-react';
 import MagneticLiquidButton from '@/components/ui/MagneticLiquidButton';
 import { budgetRanges, projectTypes, site } from '@/config/site';
 import { fadeUp, viewportOnce } from '@/constants/motion';
-import { preloadInquiryService, submitInquiry } from '@/services/inquiries';
-import type {
-  BudgetRangeOption,
-  InquiryFormInput,
-  InquiryStatus,
-  ProjectTypeOption,
-} from '@/types/inquiry';
-
-type FieldErrors = Partial<Record<keyof InquiryFormInput, string>>;
+import { useInquiryForm } from '@/hooks/useInquiryForm';
+import type { BudgetRangeOption } from '@/types/inquiry';
+import { buildWhatsAppUrl } from '@/utils/url';
 
 const inputClass =
   'focus-ring w-full rounded-none border-b border-white/[0.12] bg-transparent px-0 py-4 text-[15px] text-text placeholder:text-muted transition-colors duration-500 ease-quiet hover:border-white/[0.38] focus:border-text';
 
 export default function Contact() {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [projectType, setProjectType] = useState<ProjectTypeOption>(projectTypes[0]);
-  const [budget, setBudget] = useState<BudgetRangeOption>(budgetRanges[0]);
-  const [details, setDetails] = useState('');
-  const [website, setWebsite] = useState('');
-  const [status, setStatus] = useState<InquiryStatus>('idle');
-  const [errorMsg, setErrorMsg] = useState('');
-  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-  const preloadedRef = useRef(false);
+  const {
+    name,
+    setName,
+    email,
+    setEmail,
+    projectType,
+    setProjectType,
+    budget,
+    setBudget,
+    details,
+    setDetails,
+    website,
+    setWebsite,
+    status,
+    errorMsg,
+    fieldErrors,
+    handleWarmup,
+    clearFieldError,
+    handleSubmit,
+    handleReset,
+  } = useInquiryForm();
 
-  const handleWarmup = () => {
-    if (preloadedRef.current) return;
-    preloadedRef.current = true;
-    preloadInquiryService();
-  };
-
-  const clearFieldError = (field: keyof InquiryFormInput) => {
-    if (!fieldErrors[field]) return;
-    setFieldErrors((prev) => {
-      const next = { ...prev };
-      delete next[field];
-      return next;
-    });
-  };
-
-  const handleSubmit = async (event: FormEvent) => {
-    event.preventDefault();
-    if (status === 'sending') return;
-
-    setStatus('sending');
-    setErrorMsg('');
-    setFieldErrors({});
-
-    const result = await submitInquiry({
-      name,
-      email,
-      projectType,
-      budget,
-      details,
-      website,
-    });
-
-    if (!result.ok) {
-      setStatus('error');
-      setErrorMsg(result.message);
-      setFieldErrors(result.fieldErrors ?? {});
-      return;
-    }
-
-    setStatus('success');
-  };
-
-  const handleReset = () => {
-    setStatus('idle');
-    setName('');
-    setEmail('');
-    setDetails('');
-    setWebsite('');
-    setErrorMsg('');
-    setFieldErrors({});
-  };
+  const whatsAppInquiryMessage = [
+    'Hi Avenor, I would like to start a project.',
+    name.trim() ? `Name: ${name.trim()}` : '',
+    email.trim() ? `Email: ${email.trim()}` : '',
+    `Project type: ${projectType}`,
+    `Budget: ${budget}`,
+    details.trim() ? `Brief: ${details.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+  const whatsAppHref = buildWhatsAppUrl(site.whatsappNumber, whatsAppInquiryMessage);
 
   return (
     <section id="contact" className="bg-graphite pb-28 md:pb-36">
@@ -107,6 +71,28 @@ export default function Contact() {
                 className="transition-transform duration-500 ease-quiet group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
             </a>
+            <a
+              href={whatsAppHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring group flex w-fit items-center gap-3 rounded-sm text-text transition-colors duration-500 ease-quiet hover:text-[#25D366]"
+            >
+              <MessageCircle size={16} strokeWidth={1.25} className="text-[#25D366]" />
+              WhatsApp {site.phone}
+              <ArrowUpRight
+                size={14}
+                strokeWidth={1.25}
+                aria-hidden="true"
+                className="transition-transform duration-500 ease-quiet group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
+            <a
+              href={site.phoneHref}
+              className="focus-ring group flex w-fit items-center gap-3 rounded-sm text-body transition-colors duration-500 ease-quiet hover:text-text"
+            >
+              <Phone size={16} strokeWidth={1.25} />
+              {site.phone}
+            </a>
             <p>{site.location}</p>
             <p className="font-mono text-[10px] uppercase tracking-meta text-muted">
               {site.responseTime}
@@ -130,13 +116,24 @@ export default function Contact() {
               <p className="mt-4 max-w-[38ch] text-[15px] leading-[1.75] text-body">
                 Thanks for reaching out. We will get back to you within one business day.
               </p>
-              <button
-                type="button"
-                onClick={handleReset}
-                className="focus-ring mt-8 w-fit rounded-full border border-white/[0.16] px-6 py-3 text-[13px] text-text transition-colors duration-500 ease-quiet hover:border-white/[0.38]"
-              >
-                Send another inquiry
-              </button>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="focus-ring w-fit rounded-full border border-white/[0.16] px-6 py-3 text-[13px] text-text transition-colors duration-500 ease-quiet hover:border-white/[0.38]"
+                >
+                  Send another inquiry
+                </button>
+                <a
+                  href={whatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring inline-flex w-fit items-center gap-2 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-6 py-3 text-[13px] font-medium text-[#25D366] transition-colors duration-300 hover:bg-[#25D366] hover:text-[#050505]"
+                >
+                  <MessageCircle size={15} strokeWidth={1.75} aria-hidden="true" />
+                  Chat on WhatsApp
+                </a>
+              </div>
             </div>
           ) : (
             <form
@@ -292,20 +289,31 @@ export default function Contact() {
                 </p>
               )}
 
-              <MagneticLiquidButton
-                type="submit"
-                disabled={status === 'sending'}
-                arrow="right"
-                className="w-full"
-              >
-                {status === 'sending' ? (
-                  <>
-                    <Loader2 size={16} className="mr-2 animate-spin" /> Sending...
-                  </>
-                ) : (
-                  'Send inquiry'
-                )}
-              </MagneticLiquidButton>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <MagneticLiquidButton
+                  type="submit"
+                  disabled={status === 'sending'}
+                  arrow="right"
+                  className="w-full"
+                >
+                  {status === 'sending' ? (
+                    <>
+                      <Loader2 size={16} className="mr-2 animate-spin" /> Sending...
+                    </>
+                  ) : (
+                    'Send inquiry'
+                  )}
+                </MagneticLiquidButton>
+                <a
+                  href={whatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-6 text-[13px] font-medium text-[#25D366] transition-colors duration-300 hover:bg-[#25D366] hover:text-[#050505] sm:w-auto"
+                >
+                  <MessageCircle size={16} strokeWidth={1.75} aria-hidden="true" />
+                  Send via WhatsApp
+                </a>
+              </div>
             </form>
           )}
         </m.div>

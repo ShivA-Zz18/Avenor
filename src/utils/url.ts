@@ -10,3 +10,10 @@ export function getSafeExternalUrl(rawUrl?: string): string | null {
     return null;
   }
 }
+
+export function buildWhatsAppUrl(phoneDigits: string, message?: string): string {
+  const digits = phoneDigits.replace(/\D/g, '');
+  const base = `https://wa.me/${digits}`;
+  if (!message) return base;
+  return `${base}?text=${encodeURIComponent(message.slice(0, 1500))}`;
+}

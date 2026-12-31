@@ -48,16 +48,17 @@ Independent software engineering studio marketing site and inquiry intake platfo
 src/
 ├── components/
 │   ├── common/      # ErrorBoundary and shared resilience wrappers
-│   ├── layout/      # Navbar, Footer, GrainOverlay, ScrollProgress, ScrollToTop
-│   ├── sections/    # Hero, Work (with lazy CaseStudyDrawer), Capabilities, Process, About, Contact
-│   └── ui/          # MagneticLiquidButton and reusable UI primitives
+│   ├── layout/      # Navbar, Footer, GrainOverlay, ScrollProgress, ScrollToTop, WhatsAppButton
+│   ├── sections/    # Hero, WorkCurtains, ProjectCurtain, MoreInTheMakingCarousel, CaseStudyDrawer, etc.
+│   └── ui/          # BrandMark, MagneticLiquidButton, and reusable UI primitives
 ├── config/          # Runtime env validation and site copy/configuration
-├── constants/       # Motion easing and shared constants
-├── data/            # Portfolio case studies and visual preview metadata
-├── hooks/           # Smooth scrolling (useLenis) and reusable hooks
+├── constants/       # Motion easing and lazy Framer Motion feature loader
+├── data/            # featuredProjects, archiveProjects, and preview metadata
+├── hooks/           # useLenis, useIsMobile, useInquiryForm
 ├── schemas/         # Zod validation schemas
 ├── services/        # Lazy-loaded Supabase client and inquiry submission service
-└── types/           # Shared TypeScript interfaces
+├── types/           # Shared TypeScript interfaces
+└── utils/           # URL sanitization and WhatsApp link builder
 ```
 
 ## Security Notes

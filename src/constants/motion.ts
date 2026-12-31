@@ -11,4 +11,4 @@ export const fadeUp: Variants = {
   }),
 };
 
-export const viewportOnce = { once: true, amount: 0.2 } as const;
+export const viewportOnce = { once: true, amount: 'some' } as const;
