@@ -1,11 +1,9 @@
 import { m } from 'framer-motion';
-import { ArrowUpRight, Check, Loader2, Mail, MessageCircle, Phone } from 'lucide-react';
-import MagneticLiquidButton from '@/components/ui/MagneticLiquidButton';
+import { ArrowUpRight, Check, Mail, MessageCircle, Phone } from 'lucide-react';
 import { budgetRanges, projectTypes, site } from '@/config/site';
 import { fadeUp, viewportOnce } from '@/constants/motion';
 import { useInquiryForm } from '@/hooks/useInquiryForm';
 import type { BudgetRangeOption } from '@/types/inquiry';
-import { buildWhatsAppUrl } from '@/utils/url';
 
 const inputClass =
   'focus-ring w-full rounded-none border-b border-white/[0.12] bg-transparent px-0 py-4 text-[15px] text-text placeholder:text-muted transition-colors duration-500 ease-quiet hover:border-white/[0.38] focus:border-text';
@@ -27,23 +25,13 @@ export default function Contact() {
     status,
     errorMsg,
     fieldErrors,
+    whatsAppHref,
+    emailHref,
     handleWarmup,
     clearFieldError,
     handleSubmit,
     handleReset,
   } = useInquiryForm();
-
-  const whatsAppInquiryMessage = [
-    'Hi Avenor, I would like to start a project.',
-    name.trim() ? `Name: ${name.trim()}` : '',
-    email.trim() ? `Email: ${email.trim()}` : '',
-    `Project type: ${projectType}`,
-    `Budget: ${budget}`,
-    details.trim() ? `Brief: ${details.trim()}` : '',
-  ]
-    .filter(Boolean)
-    .join('\n');
-  const whatsAppHref = buildWhatsAppUrl(site.whatsappNumber, whatsAppInquiryMessage);
 
   return (
     <section id="contact" className="bg-graphite pb-28 md:pb-36">
@@ -59,11 +47,13 @@ export default function Contact() {
           </p>
           <div className="mt-12 space-y-5 text-[14px] text-body">
             <a
-              href={`mailto:${site.email}`}
-              className="focus-ring group flex w-fit items-center gap-3 rounded-sm text-text transition-colors duration-500 ease-quiet hover:text-body"
+              href={whatsAppHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring group flex w-fit items-center gap-3 rounded-sm text-text transition-colors duration-500 ease-quiet hover:text-[#25D366]"
             >
-              <Mail size={16} strokeWidth={1.25} />
-              {site.email}
+              <MessageCircle size={16} strokeWidth={1.25} className="text-[#25D366]" />
+              WhatsApp {site.phone}
               <ArrowUpRight
                 size={14}
                 strokeWidth={1.25}
@@ -72,13 +62,11 @@ export default function Contact() {
               />
             </a>
             <a
-              href={whatsAppHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="focus-ring group flex w-fit items-center gap-3 rounded-sm text-text transition-colors duration-500 ease-quiet hover:text-[#25D366]"
+              href={`mailto:${site.inquiryEmail}`}
+              className="focus-ring group flex w-fit items-center gap-3 rounded-sm text-text transition-colors duration-500 ease-quiet hover:text-body"
             >
-              <MessageCircle size={16} strokeWidth={1.25} className="text-[#25D366]" />
-              WhatsApp {site.phone}
+              <Mail size={16} strokeWidth={1.25} />
+              {site.inquiryEmail}
               <ArrowUpRight
                 size={14}
                 strokeWidth={1.25}
@@ -109,30 +97,38 @@ export default function Contact() {
         >
           {status === 'success' ? (
             <div className="flex min-h-[460px] flex-col justify-center border-y border-white/[0.08]">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-text text-obsidian">
-                <Check size={18} />
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-[#050505]">
+                <Check size={18} strokeWidth={2.25} />
               </span>
-              <h3 className="display-heading mt-6 text-4xl text-text">The signal is through.</h3>
+              <h3 className="display-heading mt-6 text-4xl text-text">Opening WhatsApp.</h3>
               <p className="mt-4 max-w-[38ch] text-[15px] leading-[1.75] text-body">
-                Thanks for reaching out. We will get back to you within one business day.
+                Your project brief is ready to send on WhatsApp. Prefer email? Send it directly to{' '}
+                {site.inquiryEmail}.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="focus-ring w-fit rounded-full border border-white/[0.16] px-6 py-3 text-[13px] text-text transition-colors duration-500 ease-quiet hover:border-white/[0.38]"
-                >
-                  Send another inquiry
-                </button>
                 <a
                   href={whatsAppHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-ring inline-flex w-fit items-center gap-2 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-6 py-3 text-[13px] font-medium text-[#25D366] transition-colors duration-300 hover:bg-[#25D366] hover:text-[#050505]"
+                  className="focus-ring inline-flex w-fit items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-[13px] font-semibold text-[#050505] transition-opacity duration-200 hover:opacity-90"
                 >
-                  <MessageCircle size={15} strokeWidth={1.75} aria-hidden="true" />
-                  Chat on WhatsApp
+                  <MessageCircle size={15} strokeWidth={2} aria-hidden="true" />
+                  Open WhatsApp again
                 </a>
+                <a
+                  href={emailHref}
+                  className="focus-ring inline-flex w-fit items-center gap-2 rounded-full border border-white/[0.16] px-6 py-3 text-[13px] text-text transition-colors duration-300 hover:border-signal hover:text-signal"
+                >
+                  <Mail size={15} strokeWidth={1.75} aria-hidden="true" />
+                  Send via Email
+                </a>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="focus-ring w-fit rounded-full border border-white/[0.16] px-6 py-3 text-[13px] text-body transition-colors duration-300 hover:border-white/[0.38] hover:text-text"
+                >
+                  Edit inquiry
+                </button>
               </div>
             </div>
           ) : (
@@ -290,28 +286,25 @@ export default function Contact() {
               )}
 
               <div className="flex flex-col gap-3 sm:flex-row">
-                <MagneticLiquidButton
+                <button
                   type="submit"
-                  disabled={status === 'sending'}
-                  arrow="right"
-                  className="w-full"
+                  className="focus-ring group inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-[13px] font-semibold text-[#050505] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(37,211,102,0.35)]"
                 >
-                  {status === 'sending' ? (
-                    <>
-                      <Loader2 size={16} className="mr-2 animate-spin" /> Sending...
-                    </>
-                  ) : (
-                    'Send inquiry'
-                  )}
-                </MagneticLiquidButton>
+                  <MessageCircle size={16} strokeWidth={2} aria-hidden="true" />
+                  Enquire on WhatsApp
+                  <ArrowUpRight
+                    size={15}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </button>
                 <a
-                  href={whatsAppHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="focus-ring inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-6 text-[13px] font-medium text-[#25D366] transition-colors duration-300 hover:bg-[#25D366] hover:text-[#050505] sm:w-auto"
+                  href={emailHref}
+                  className="focus-ring inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full border border-white/[0.18] bg-transparent px-6 text-[13px] font-medium text-text transition-colors duration-300 hover:border-signal hover:text-signal sm:w-auto"
                 >
-                  <MessageCircle size={16} strokeWidth={1.75} aria-hidden="true" />
-                  Send via WhatsApp
+                  <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
+                  Send via Email
                 </a>
               </div>
             </form>

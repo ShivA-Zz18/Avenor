@@ -1,6 +1,11 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { budgetRanges, projectTypes } from '@/config/site';
-import { preloadInquiryService, submitInquiry } from '@/services/inquiries';
+import {
+  backupInquiryToSupabase,
+  getInquiryLinks,
+  preloadInquiryService,
+  validateInquiry,
+} from '@/services/inquiries';
 import type {
   BudgetRangeOption,
   InquiryFormInput,
@@ -37,15 +42,14 @@ export function useInquiryForm() {
     });
   };
 
-  const handleSubmit = async (event: FormEvent) => {
-    event.preventDefault();
-    if (status === 'sending') return;
+  const links = getInquiryLinks({ name, email, projectType, budget, details });
 
-    setStatus('sending');
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
     setErrorMsg('');
     setFieldErrors({});
 
-    const result = await submitInquiry({
+    const result = validateInquiry({
       name,
       email,
       projectType,
@@ -57,8 +61,14 @@ export function useInquiryForm() {
     if (!result.ok) {
       setStatus('error');
       setErrorMsg(result.message);
-      setFieldErrors(result.fieldErrors ?? {});
+      setFieldErrors(result.fieldErrors);
       return;
+    }
+
+    if (!result.isBot && result.data) {
+      const { whatsAppHref } = getInquiryLinks(result.data);
+      window.open(whatsAppHref, '_blank', 'noopener,noreferrer');
+      void backupInquiryToSupabase(result.data);
     }
 
     setStatus('success');
@@ -90,6 +100,8 @@ export function useInquiryForm() {
     status,
     errorMsg,
     fieldErrors,
+    whatsAppHref: links.whatsAppHref,
+    emailHref: links.emailHref,
     handleWarmup,
     clearFieldError,
     handleSubmit,
