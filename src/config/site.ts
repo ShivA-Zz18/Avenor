@@ -3,6 +3,7 @@ export const site = {
   wordmark: 'Avenor',
   logo: '/avenor-emblem.png',
   email: 'shivakarkala18@gmail.com',
+  inquiryEmail: 'helloavenor1@gmail.com',
   phone: '+91 94812 90878',
   phoneHref: 'tel:+919481290878',
   whatsappNumber: '919481290878',

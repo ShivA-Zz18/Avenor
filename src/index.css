@@ -40,6 +40,18 @@
     background: #00d4ff;
     color: #050505;
   }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+    caret-color: #ffffff;
+    box-shadow: 0 0 0 1000px #161719 inset;
+    transition: background-color 9999s ease-in-out 0s;
+  }
 }
 
 @layer components {

@@ -4,15 +4,87 @@ import { getSupabaseClient } from '@/services/supabase';
 import type { InquiryFormInput, InquirySubmitResult } from '@/types/inquiry';
 
 const SUBMISSION_COOLDOWN_MS = 30_000;
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(site.inquiryEmail)}`;
 let lastSubmissionAt = 0;
 
 export function preloadInquiryService(): void {
   void getSupabaseClient();
 }
 
+async function sendEmailInquiry(data: {
+  name: string;
+  email: string;
+  projectType: string;
+  budget: string;
+  details: string;
+}): Promise<{ ok: boolean; needsActivation?: boolean }> {
+  try {
+    const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        name: data.name,
+        email: data.email,
+        _replyto: data.email,
+        _subject: `New Avenor Inquiry: ${data.projectType} — ${data.name}`,
+        _template: 'table',
+        _captcha: 'false',
+        project_type: data.projectType,
+        budget: data.budget,
+        message: data.details,
+      }),
+    });
+
+    if (!response.ok) return { ok: false };
+
+    const payload = (await response.json().catch(() => null)) as {
+      success?: boolean | string;
+      message?: string;
+    } | null;
+
+    if (payload?.success === true || payload?.success === 'true') {
+      return { ok: true };
+    }
+
+    if (typeof payload?.message === 'string' && /activation|confirm/i.test(payload.message)) {
+      return { ok: false, needsActivation: true };
+    }
+
+    return { ok: false };
+  } catch {
+    return { ok: false };
+  }
+}
+
+async function saveToSupabase(data: {
+  name: string;
+  email: string;
+  projectType: string;
+  budget: string;
+  details: string;
+}): Promise<boolean> {
+  const client = await getSupabaseClient();
+  if (!client) return false;
+
+  try {
+    const { error } = await client.from('inquiries').insert({
+      name: data.name,
+      email: data.email,
+      project_type: data.projectType,
+      budget: data.budget,
+      details: data.details,
+    });
+    return !error;
+  } catch {
+    return false;
+  }
+}
+
 export async function submitInquiry(input: InquiryFormInput): Promise<InquirySubmitResult> {
   if (input.website && input.website.trim().length > 0) {
-    // Silently absorb bot honeypot triggers without calling backend APIs.
     return { ok: true };
   }
 
@@ -41,37 +113,25 @@ export async function submitInquiry(input: InquiryFormInput): Promise<InquirySub
     };
   }
 
-  const client = await getSupabaseClient();
-  if (!client) {
-    return {
-      ok: false,
-      message: `Inquiry service is currently unavailable. Please email us directly at ${site.email}.`,
-    };
-  }
+  const [emailResult, supabaseSaved] = await Promise.all([
+    sendEmailInquiry(parsed.data),
+    saveToSupabase(parsed.data),
+  ]);
 
-  try {
-    const { error } = await client.from('inquiries').insert({
-      name: parsed.data.name,
-      email: parsed.data.email,
-      project_type: parsed.data.projectType,
-      budget: parsed.data.budget,
-      details: parsed.data.details,
-    });
-
-    if (error) {
-      return {
-        ok: false,
-        message:
-          'Something went wrong sending your inquiry. Please try again or email us directly.',
-      };
-    }
-
+  if (emailResult.ok || supabaseSaved) {
     lastSubmissionAt = Date.now();
     return { ok: true };
-  } catch {
+  }
+
+  if (emailResult.needsActivation) {
     return {
       ok: false,
-      message: 'Unable to reach our server right now. Please try again or email us directly.',
+      message: `One-time verification email sent to ${site.inquiryEmail}. Please activate it, or use WhatsApp / email directly.`,
     };
   }
+
+  return {
+    ok: false,
+    message: `Could not send your inquiry right now. Please try WhatsApp or email ${site.inquiryEmail} directly.`,
+  };
 }
