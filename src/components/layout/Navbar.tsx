@@ -4,7 +4,7 @@ import { ArrowRight, Menu, X } from 'lucide-react';
 import BrandMark from '@/components/ui/BrandMark';
 import { navLinks } from '@/config/site';
 import { EASE } from '@/constants/motion';
-import { pauseSmoothScroll, resumeSmoothScroll } from '@/hooks/useLenis';
+import { jumpToSection, pauseSmoothScroll, resumeSmoothScroll } from '@/hooks/useLenis';
 
 const mobileLinks = {
   hidden: { opacity: 0, y: 16 },
@@ -66,6 +66,10 @@ export default function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    jumpToSection(link.href);
+                  }}
                   className={`focus-ring rounded-sm py-1 text-sm font-medium transition-colors duration-200 ${
                     isActive ? 'text-signal' : 'text-zinc-300 hover:text-white'
                   }`}
@@ -80,6 +84,10 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
+            onClick={(event) => {
+              event.preventDefault();
+              jumpToSection('#contact');
+            }}
             className="focus-ring group hidden h-10 items-center gap-2 rounded-full bg-signal px-5 text-sm font-semibold text-obsidian transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(0,212,255,0.35)] lg:inline-flex"
           >
             Start a Project
@@ -123,7 +131,10 @@ export default function Navbar() {
                 <m.li key={link.href} custom={index} variants={mobileLinks}>
                   <a
                     href={link.href}
-                    onClick={() => setOpen(false)}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      jumpToSection(link.href, () => setOpen(false));
+                    }}
                     className={`focus-ring block border-b border-white/[0.12] py-5 text-2xl font-medium ${
                       link.href === '#work' ? 'text-signal' : 'text-white'
                     }`}
@@ -135,7 +146,10 @@ export default function Navbar() {
               <m.li custom={navLinks.length} variants={mobileLinks} className="mt-8">
                 <a
                   href="#contact"
-                  onClick={() => setOpen(false)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    jumpToSection('#contact', () => setOpen(false));
+                  }}
                   className="focus-ring inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-signal px-6 text-sm font-semibold text-obsidian"
                 >
                   Start a Project

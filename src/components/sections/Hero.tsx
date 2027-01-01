@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { site } from '@/config/site';
+import { jumpToSection } from '@/hooks/useLenis';
 
 const delayStyle = (ms: number): CSSProperties => ({ '--delay': `${ms}ms` }) as CSSProperties;
 
@@ -68,6 +69,10 @@ export default function Hero() {
         <div style={delayStyle(300)} className="hero-fade-up mt-10">
           <a
             href="#contact"
+            onClick={(event) => {
+              event.preventDefault();
+              jumpToSection('#contact');
+            }}
             className="focus-ring group inline-flex h-12 items-center gap-2.5 rounded-full bg-signal px-7 text-sm font-semibold text-obsidian transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(0,212,255,0.4)]"
           >
             Start a Project

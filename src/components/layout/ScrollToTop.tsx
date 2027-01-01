@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, m, useMotionValueEvent, useScroll } from 'framer-motion';
 import { ChevronUp } from 'lucide-react';
 import { EASE } from '@/constants/motion';
-import { scrollToTop } from '@/hooks/useLenis';
+import { jumpToSection } from '@/hooks/useLenis';
 
 export default function ScrollToTop() {
   const { scrollY } = useScroll();
@@ -18,7 +18,7 @@ export default function ScrollToTop() {
       {visible && (
         <m.button
           type="button"
-          onClick={scrollToTop}
+          onClick={() => jumpToSection('top')}
           aria-label="Scroll to top"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

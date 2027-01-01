@@ -13,13 +13,19 @@
     overflow-x: clip;
   }
 
-  html:not(.lenis) {
-    scroll-behavior: smooth;
-  }
-
   html.lenis,
   html.lenis body {
     height: auto;
+  }
+
+  html.is-jumping *,
+  html.is-jumping *::before,
+  html.is-jumping *::after {
+    transition-duration: 0ms !important;
+  }
+
+  main.jump-settle {
+    animation: jump-settle 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .lenis.lenis-smooth {
@@ -134,7 +140,16 @@
   }
 }
 
-@media (max-width: 767px) {
+@keyframes jump-settle {
+  from {
+    opacity: 0.88;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
   .contour-line {
     animation: none;
     will-change: auto;
@@ -142,12 +157,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:not(.lenis) {
-    scroll-behavior: auto;
-  }
-
   .hero-fade-up,
-  .hero-line-reveal {
+  .hero-line-reveal,
+  main.jump-settle {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
